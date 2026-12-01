@@ -551,6 +551,50 @@
             transform: translateY(1px) scale(0.98);
         }
 
+        /* FIRST SCREEN GAME LAUNCH LIST (2 GAMES) */
+        .entry-game-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .entry-game-btn {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+        .entry-game-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+        .entry-game-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        .entry-game-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .entry-game-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
+        }
+
         /* GAME BUTTONS WITH LEFT SYMBOL/LOGO */
         .game-btn-left {
             display: flex;
@@ -572,13 +616,13 @@
 
         .view-controls {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
             margin-bottom: 6px;
         }
         .view-controls .cyber-btn {
-            padding: 7px 8px;
-            font-size: 8px;
+            padding: 6.5px 4px;
+            font-size: 7.3px;
             border-radius: 8px;
         }
         .btn-hide {
@@ -591,8 +635,14 @@
             color: #120b00;
             box-shadow: 0 4px 14px rgba(255, 184, 0, 0.28);
         }
+        .btn-bgm {
+            background: linear-gradient(135deg, #0ea5e9, #00f59b);
+            color: #04121d;
+            box-shadow: 0 4px 14px rgba(0, 245, 155, 0.24);
+        }
 
-        #login-screen { display: block; }
+        #game-select-screen { display: block; }
+        #login-screen { display: none; }
         #dashboard-screen { display: none; }
 
         .market-box {
@@ -802,11 +852,38 @@
         </div>
 
         <div id="mainPanelGroup">
+            <!-- STEP 1: FIRST SHOW ONLY 2 GAMES (HGZY GAME & DK WIN GAME) -->
+            <div id="game-select-screen" class="cyber-panel">
+                <div class="header-drag-handle">≡ DRAG TO MOVE ≡</div>
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-7d20458a-3a54-4209-8d1b-df5178dde25b.png" alt="AR TOONIX Logo" class="profile-logo">
+                <div class="cyber-title">AR TOONIX™ GAMES</div>
+                <div class="cyber-subtitle">SELECT GAME TO CONTINUE</div>
+
+                <div class="entry-game-stack">
+                    <button type="button" onclick="selectEntryGame('https://hgnice.biz/#/register?invitationCode=836761723893')" class="entry-game-btn" style="background: linear-gradient(135deg, #ffb800, #ff6b2b); color: #060b16;">
+                        <span class="entry-game-left">
+                            <img src="https://cdn.phototourl.com/anon/2026-11-30-7d20458a-3a54-4209-8d1b-df5178dde25b.png" alt="HGZY" class="entry-game-icon">
+                            <span>HGZY GAME</span>
+                        </span>
+                        <span>▶</span>
+                    </button>
+
+                    <button type="button" onclick="selectEntryGame('https://dkwin.pro/#/register?invitationCode=457221509891')" class="entry-game-btn" style="background: linear-gradient(135deg, #0ea5e9, #18e0ff); color: #04121d;">
+                        <span class="entry-game-left">
+                            <img src="https://cdn.phototourl.com/anon/2026-11-30-7d20458a-3a54-4209-8d1b-df5178dde25b.png" alt="DK WIN" class="entry-game-icon">
+                            <span>DK WIN GAME</span>
+                        </span>
+                        <span>▶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: PANEL LOGIN SCREEN AFTER SELECTING A GAME -->
             <div id="login-screen" class="cyber-panel">
                 <div class="header-drag-handle">≡ DRAG TO MOVE ≡</div>
                 <img src="https://cdn.phototourl.com/anon/2026-11-30-7d20458a-3a54-4209-8d1b-df5178dde25b.png" alt="AR TOONIX Logo" class="profile-logo">
                 <div class="cyber-title">AR TOONIX™ VIP</div>
-                <div class="cyber-subtitle">RESTRICTED ACCESS</div>
+                <div class="cyber-subtitle">PANEL LOGIN REQUIRED</div>
 
                 <form id="loginForm" onsubmit="handleLogin(event)">
                     <div class="input-group">
@@ -818,13 +895,18 @@
                     </div>
                     <button type="submit" class="cyber-btn">UNLOCK SYSTEM</button>
                 </form>
+
+                <button type="button" onclick="backToGameSelect()" class="cyber-btn" style="margin-top: 6px; background: rgba(255,255,255,0.08); color: var(--accent-cyan); border: 1px solid rgba(24,224,255,0.3); font-size: 7.2px;">
+                    ← CHANGE GAME
+                </button>
             </div>
 
             <div id="dashboard-screen">
-                <!-- 2 TOP BUTTONS ONLY (HIDE & REFRESH) -->
+                <!-- TOP BAR: HIDE, REFRESH & BACKGROUND MUSIC TOGGLE -->
                 <div class="view-controls">
                     <button type="button" class="cyber-btn btn-hide" onclick="setPanelMode(false)">👁️ HIDE</button>
                     <button type="button" class="cyber-btn btn-refresh" onclick="resetStatsOnly()">🔄 REFRESH</button>
+                    <button type="button" id="bgmToggleBtn" class="cyber-btn btn-bgm" onclick="toggleBackgroundMusic()">🔊 BGM</button>
                 </div>
 
                 <!-- 4 TABS ONLY -->
@@ -981,6 +1063,11 @@
 
     <script>
         let audioCtx = null;
+        let bgmPlaying = false;
+        let bgmMutedByUser = false;
+        let bgmInterval = null;
+        const bgmNotes = [110.00, 130.81, 146.83, 164.81, 196.00, 164.81, 146.83, 130.81];
+        let bgmStep = 0;
 
         function initAudio() {
             try {
@@ -991,7 +1078,67 @@
                 if (audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
+                if (!bgmMutedByUser && !bgmPlaying) {
+                    startBackgroundMusic();
+                }
             } catch(e) {}
+        }
+
+        function startBackgroundMusic() {
+            if (bgmMutedByUser || bgmPlaying) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                bgmPlaying = true;
+                const btn = document.getElementById('bgmToggleBtn');
+                if (btn) btn.innerText = '🔊 BGM';
+
+                bgmInterval = setInterval(() => {
+                    if (!bgmPlaying || bgmMutedByUser || !audioCtx || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(bgmNotes[bgmStep % bgmNotes.length], now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.055, now + 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.75);
+                    bgmStep++;
+                }, 780);
+            } catch(e) {}
+        }
+
+        function stopBackgroundMusic() {
+            bgmPlaying = false;
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+            const btn = document.getElementById('bgmToggleBtn');
+            if (btn) btn.innerText = '🔇 BGM';
+        }
+
+        function toggleBackgroundMusic() {
+            if (bgmPlaying) {
+                bgmMutedByUser = true;
+                stopBackgroundMusic();
+            } else {
+                bgmMutedByUser = false;
+                startBackgroundMusic();
+            }
         }
 
         ['click', 'touchstart', 'mousedown'].forEach(evt => {
@@ -1287,10 +1434,26 @@
             frame.src = url; frame.style.display = 'block'; initAudio();
         }
 
+        function selectEntryGame(url) {
+            openGame(url);
+            document.getElementById('game-select-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'block';
+            document.getElementById('dashboard-screen').style.display = 'none';
+        }
+
+        function backToGameSelect() {
+            initAudio();
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('game-select-screen').style.display = 'block';
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'none';
+        }
+
         function handleLogin(e) {
             e.preventDefault(); initAudio();
             if (document.getElementById('accessKey').value.trim() === "20256") {
                 document.getElementById('loginError').style.display = 'none';
+                document.getElementById('game-select-screen').style.display = 'none';
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('dashboard-screen').style.display = 'block';
                 startEngine();
